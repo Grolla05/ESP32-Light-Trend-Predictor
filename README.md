@@ -44,7 +44,7 @@ LDR (GPIO34) ── 10 Hz ──► % de luz ──► EMA (α = 0,2) ──► 
 - Buffer circular sem alocação dinâmica e sem overflow de índice, testado com 120 mil voltas
 - Regressão com x centrado na média: estável em float mesmo com valores grandes
 - `GET /api/trend` em JSON e dashboard em canvas puro, **sem internet e sem bibliotecas externas**
-- Acesso por `http://luz.local` (mDNS) ou pelo IP mostrado na OLED
+- Acesso por `http://tendencia.local` (mDNS) ou pelo IP mostrado na OLED
 - Botão alterna a OLED entre **resumo** (valor grande + seta + ETA) e **gráfico** da janela
 - Lógica 100 % separada do hardware, com **48 testes automatizados** rodando no PC
 
@@ -96,7 +96,7 @@ O esquemático completo está em [`Esquemático/light_trend_predictor.asc`](Esqu
 1. Instale o core **esp32 3.1.1** e as bibliotecas listadas em [`sketch.yaml`](sketch_light_trend_predictor/sketch.yaml) (Adafruit SSD1306, GFX e BusIO).
 2. Copie `secrets_example.h` para `secrets.h` e preencha SSID e senha (o arquivo não é versionado).
 3. Abra `sketch_light_trend_predictor.ino` na Arduino IDE, placa **ESP32 Dev Module**, e envie.
-4. Acesse o IP que aparece na OLED (ou `http://luz.local`). Teste com uma lanterna ou fechando a cortina.
+4. Acesse o IP que aparece na OLED (ou `http://tendencia.local`). Teste com uma lanterna ou fechando a cortina.
 
 Via linha de comando: `arduino-cli compile --profile ci sketch_light_trend_predictor`.
 

@@ -82,7 +82,7 @@ bool     mdnsOk              = false;
 // ---------------------------------------------------------------- rede
 void garantirWiFi() {
   if (WiFi.status() == WL_CONNECTED) {
-    if (!mdnsOk) mdnsOk = MDNS.begin("luz");   // http://luz.local
+    if (!mdnsOk) mdnsOk = MDNS.begin("tendencia");   // http://tendencia.local
     return;
   }
   mdnsOk = false;
