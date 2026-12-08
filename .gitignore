@@ -1,0 +1,10 @@
+# Credenciais: nunca versionar (repositório público)
+sketch_*/secrets.h
+
+# Artefatos de teste/compilação
+tests/build/
+build/
+*.o
+*.exe
+__pycache__/
+.pytest_cache/

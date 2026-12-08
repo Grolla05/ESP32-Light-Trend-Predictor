@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    name: Testes unitários (host)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rodar suíte completa
+        run: make -C tests
+
+      - name: Python (se existir tests/python)
+        if: hashFiles('tests/python/**/*.py') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: pytest
+        if: hashFiles('tests/python/**/*.py') != ''
+        run: |
+          pip install -r tests/python/requirements.txt
+          pytest -q tests/python
+
+  firmware-build:
+    name: Compilar firmware (ESP32)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descobrir pasta do sketch
+        id: sketch
+        run: echo "dir=$(ls -d sketch_*/ | head -1 | sed 's#/$##')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache do core ESP32 e bibliotecas
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-${{ runner.os }}-${{ hashFiles('sketch_*/sketch.yaml') }}
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: secrets.h de exemplo (CI não tem credenciais reais)
+        run: cp "${{ steps.sketch.outputs.dir }}/secrets_example.h" "${{ steps.sketch.outputs.dir }}/secrets.h"
+
+      - name: Compilar (core + libs fixados no sketch.yaml)
+        run: arduino-cli compile --profile ci --warnings default "${{ steps.sketch.outputs.dir }}"

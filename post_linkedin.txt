@@ -1,0 +1,23 @@
+Medir a luz é fácil. Prever quando vai escurecer é outra história. 🌗
+
+Montei uma estação de luminosidade com ESP32 que trata a leitura do sensor como série temporal: ela diz se a luz está subindo, estável ou descendo, e estima em quanto tempo vai cruzar um limiar ("escurece em 2,5 min").
+
+O que tem no projeto:
+• LDR amostrado a 10 Hz no ADC1, com analogReadMilliVolts() e média de 8 leituras
+• Filtro EMA + buffer circular com as últimas 120 amostras (12 s)
+• Inclinação calculada por mínimos quadrados sobre a janela
+• Classificação com banda morta ajustada por um potenciômetro e histerese, para a tendência não ficar piscando
+• Previsão de tempo até o limiar (20 % escurecendo / 80 % clareando)
+• API REST GET /api/trend em JSON e dashboard web com gráfico em canvas, servido pelo próprio ESP32 e sem internet
+• OLED com seta de tendência, ETA e mini gráfico
+• Lógica separada do hardware, com 48 testes automatizados (Unity) usando séries sintéticas: rampa, constante e ruído
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice
+
+O que mais me chamou atenção: sem o filtro e sem a histerese, um LDR parado já parecia "subindo" e "descendo" várias vezes por segundo. A matemática da regressão é a parte fácil; o trabalho está em decidir o que é ruído e o que é tendência.
+
+Código e esquemático no GitHub: https://github.com/Grolla05/ESP32-Light-Trend-Predictor
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #SériesTemporais #ProcessamentoDeSinais #EngenhariaDeControleEAutomação #Maker #Portfólio

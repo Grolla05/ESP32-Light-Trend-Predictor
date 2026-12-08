@@ -1,0 +1,26 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular.
+
+* ESP32 DevKit: regulador interno (VIN -> 3V3), entradas ADC (GPIO34/35)
+* em alta impedancia e GPIO4 com pull-up interno (~45k).
+.subckt ESP32_LUZ LDR POT BTN SDA SCL VIN V33 GNDP
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_LDR LDR GNDP 100Meg
+R_POT POT GNDP 100Meg
+R_BTN V33 BTN 45k
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+.ends ESP32_LUZ
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C
+
+* Botao normalmente aberto
+.subckt BTN P1 P2
+R1 P1 P2 1G
+.ends BTN
